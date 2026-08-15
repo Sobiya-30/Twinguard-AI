@@ -1,53 +1,73 @@
 /**
- * TwinGuard AI - Frontend Type Contracts
- * Note: These are initial frontend data models that will be aligned with the backend API.
+ * TwinGuard AI - Frontend Type Contracts & Dashboard Models
  */
 
-export type MachineStatus = 'operational' | 'warning' | 'critical' | 'offline';
+export type StatusLevel = 'NORMAL' | 'WARNING' | 'CRITICAL' | 'OFFLINE';
+export type RiskLevel = 'LOW RISK' | 'MEDIUM RISK' | 'HIGH RISK' | 'CRITICAL RISK';
 
+export interface MachineOverviewData {
+  id: string;
+  name: string;
+  type: string;
+  code: string;
+  status: StatusLevel;
+  health: number; // Stored as a raw number e.g. 92 (for 92%)
+  riskScore: number; // Raw number out of 100
+  lastUpdated: string;
+}
+
+export interface SensorReading {
+  id: string;
+  name: string;
+  value: number; // Raw numerical value e.g. 72.5
+  unit: string;
+  status: StatusLevel;
+  trend: 'up' | 'down' | 'stable';
+  trendChange: number; // e.g. +0.4 or -1.2
+}
+
+export interface TelemetryPoint {
+  timestamp: string;
+  time: string;
+  temperature: number; // °C
+  vibration: number;   // mm/s
+  speed: number;       // RPM
+  power: number;       // kW
+}
+
+export interface RiskAssessmentData {
+  score: number;
+  maxScore: number;
+  level: RiskLevel;
+}
+
+export interface SignalCheck {
+  id: string;
+  label: string;
+  isNormal: boolean;
+}
+
+export interface AIInsightData {
+  headline: string;
+  signals: SignalCheck[];
+  recommendedAction: string;
+}
+
+export interface SystemAlert {
+  id: string;
+  severity: 'INFO' | 'WARNING' | 'CRITICAL';
+  title: string;
+  timeAgo: string;
+  timestamp: string;
+}
+
+// Legacy / aligned backend contracts
 export interface Machine {
   id: string;
   name: string;
   type: string;
   location: string;
-  status: MachineStatus;
+  status: 'operational' | 'warning' | 'critical' | 'offline';
   healthScore: number;
   lastUpdated: string;
-}
-
-export interface SensorData {
-  id: string;
-  machineId: string;
-  timestamp: string;
-  temperature: number;
-  vibration: number;
-  pressure: number;
-  rpm: number;
-  powerKw: number;
-}
-
-export type RiskLevel = 'low' | 'medium' | 'high' | 'critical';
-
-export interface Prediction {
-  id: string;
-  machineId: string;
-  timestamp: string;
-  rulHours: number; // Remaining Useful Life in hours
-  failureProbability: number; // 0 to 1
-  riskLevel: RiskLevel;
-  predictedAnomalyType?: string;
-}
-
-export type AlertSeverity = 'info' | 'warning' | 'critical';
-export type AlertStatus = 'unacknowledged' | 'acknowledged' | 'resolved';
-
-export interface Alert {
-  id: string;
-  machineId: string;
-  machineName: string;
-  timestamp: string;
-  severity: AlertSeverity;
-  title: string;
-  message: string;
-  status: AlertStatus;
 }
